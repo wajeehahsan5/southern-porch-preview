@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pretend payment page | Preview</title>
+<link rel="icon" href="/southern-porch-preview/img/icon.png">
+<style>
+body{margin:0;background:#f4f1ea;color:#2a1a14;font:500 20px/1.5 Rokkitt,Georgia,serif}
+main{max-width:480px;margin:8vh auto;padding:32px;background:#fff;border-radius:12px;box-sizing:border-box}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px}
+ul{list-style:none;margin:24px 0;padding:0}li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e3dccd}
+button{display:block;width:100%;min-height:52px;margin-top:12px;border:2px solid #7a1626;border-radius:8px;background:#7a1626;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.alt{background:none;color:#7a1626}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pretend payment page</h1>
+  <p>On the live site, Clover’s own secure page opens here. This is a preview, so there’s no card to enter and no money moves.</p>
+  <ul id="lines"></ul>
+  <button type="button" data-r="APPROVED">Pretend to pay</button>
+  <button type="button" class="alt" data-r="DECLINED">Pretend the card is declined</button>
+</main>
+<script src="/southern-porch-preview/preview/demo.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get('id'), s = PREVIEW.payment(id);
+if (!s) location.replace('/southern-porch-preview/');
+else for (const l of s.shoppingCart.lineItems) {
+  const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b');
+  a.textContent = `${l.unitQty} × ${l.name}`; b.textContent = `$${(l.price * l.unitQty / 100).toFixed(2)}`;
+  li.append(a, b); document.getElementById('lines').append(li);
+}
+document.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => PREVIEW.finish(id, b.dataset.r)));
+</script>
+</body>
+</html>
